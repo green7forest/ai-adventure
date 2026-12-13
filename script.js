@@ -157,8 +157,8 @@ function renderSavedCharacter(character) {
     page.appendChild(panel);
   }
   const stats = ATTRIBUTE_NAMES.map(key => `<span class="saved-stat"><strong>${key}</strong>${character.attributes[key]} <small>(${formatModifier(character.modifiers[key])})</small></span>`).join("");
-  const safeName = String(character.name).replace(/[&<>"\']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[char]));
-  const safeTitle = String(character.adventureTitle).replace(/[&<>"\']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[char]));
+  const safeName = String(character.name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const safeTitle = String(character.adventureTitle).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   panel.innerHTML = `<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ${safeTitle}</span><h2>${safeName}</h2><div class="saved-stats">${stats}</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>`;
 }
 function loadSavedCharacter() {
