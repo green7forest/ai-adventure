@@ -58,8 +58,115 @@ function closeModal() { modal.hidden = true; document.body.style.overflow = ""; 
 document.querySelector(".modal-close").addEventListener("click", closeModal);
 modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
 document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
+
+
+
+const ATTRIBUTE_VALUES = [15, 14, 13, 12, 10, 8];
+const ATTRIBUTE_NAMES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+let selectedAdventureId = null;
+
+function abilityModifier(score) {
+  return Math.floor((Number(score) - 10) / 2);
+}
+function formatModifier(value) {
+  return value >= 0 ? "+" + value : String(value);
+}
+function setupCharacterForm() {
+  const form = document.getElementById("character-form");
+  if (!form || form.dataset.ready === "true") return;
+  form.dataset.ready = "true";
+  const selects = [...form.querySelectorAll(".attribute-select")];
+  selects.forEach((select, index) => {
+    select.innerHTML = '<option value="">Обрати</option>' + ATTRIBUTE_VALUES.map(value => `<option value="${value}">${value}</option>`).join("");
+    select.value = String(ATTRIBUTE_VALUES[index]);
+    select.addEventListener("change", updateAttributeForm);
+  });
+  updateAttributeForm();
+  form.addEventListener("submit", saveCharacter);
+}
+function updateAttributeForm() {
+  const form = document.getElementById("character-form");
+  const selects = [...form.querySelectorAll(".attribute-select")];
+  const selected = selects.map(select => select.value).filter(Boolean);
+  selects.forEach(select => {
+    [...select.options].forEach(option => {
+      if (!option.value) return;
+      option.disabled = selected.includes(option.value) && select.value !== option.value;
+    });
+    const modifier = document.querySelector(`[data-modifier="${select.name}"]`);
+    modifier.textContent = select.value ? formatModifier(abilityModifier(select.value)) : "—";
+  });
+  document.getElementById("character-error").textContent = "";
+}
+function beginCharacterCreation(adventureId) {
+  const adventure = adventures[adventureId];
+  if (!adventure) return;
+  selectedAdventureId = adventureId;
+  document.getElementById("create-adventure-title").textContent = "Пригода: " + adventure.title;
+  document.getElementById("hero-name").value = "";
+  setupCharacterForm();
+  updateAttributeForm();
+  navigate("create-character");
+}
+function saveCharacter(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = document.getElementById("hero-name").value.trim();
+  const attributes = {};
+  const values = [];
+  ATTRIBUTE_NAMES.forEach(key => {
+    const value = form.elements[key].value;
+    attributes[key] = Number(value);
+    values.push(value);
+  });
+  const error = document.getElementById("character-error");
+  if (!name) {
+    error.textContent = "Введи ім’я свого персонажа.";
+    return;
+  }
+  if (values.some(value => !value) || new Set(values).size !== ATTRIBUTE_VALUES.length) {
+    error.textContent = "Розподіли всі шість різних значень без повторень.";
+    return;
+  }
+  const character = {
+    adventureId: selectedAdventureId,
+    adventureTitle: adventures[selectedAdventureId].title,
+    name,
+    attributes,
+    modifiers: Object.fromEntries(ATTRIBUTE_NAMES.map(key => [key, abilityModifier(attributes[key])])),
+    createdAt: new Date().toISOString()
+  };
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("ai_adventure_characters") || "{}"); } catch (_) {}
+  saved[selectedAdventureId] = character;
+  localStorage.setItem("ai_adventure_characters", JSON.stringify(saved));
+  showToast("Персонажа " + name + " збережено.");
+  navigate("character");
+  renderSavedCharacter(character);
+}
+function renderSavedCharacter(character) {
+  const page = document.getElementById("page-character");
+  if (!page || !character) return;
+  let panel = document.getElementById("saved-character-panel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "saved-character-panel";
+    panel.className = "character-placeholder";
+    page.appendChild(panel);
+  }
+  const stats = ATTRIBUTE_NAMES.map(key => `<span class="saved-stat"><strong>${key}</strong>${character.attributes[key]} <small>(${formatModifier(character.modifiers[key])})</small></span>`).join("");
+  panel.innerHTML = `<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ${character.adventureTitle}</span><h2>${character.name}</h2><div class="saved-stats">${stats}</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>`;
+}
+function loadSavedCharacter() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("ai_adventure_characters") || "{}");
+    const latest = Object.values(saved).sort((a,b) => (b.createdAt || "").localeCompare(a.createdAt || ""))[0];
+    if (latest) renderSavedCharacter(latest);
+  } catch (_) {}
+}
 document.getElementById("modal-start").addEventListener("click", () => {
-  const title = adventures[document.getElementById("modal-start").dataset.adventure]?.title;
+  const adventureId = document.getElementById("modal-start").dataset.adventure;
   closeModal();
-  showToast(title + " — підготовка пригоди буде додана наступним етапом.");
+  beginCharacterCreation(adventureId);
 });
+loadSavedCharacter();
