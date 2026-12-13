@@ -221,6 +221,7 @@ function showDiceCheck(attribute, successText, failureText) {
 function chooseGameAction(index) {
   const choice = gameStory.choices[index];
   if (!choice) return;
+  document.getElementById("dice-result").hidden = true;
   gameHistory.push({type:"player",text:choice.text});
   let response = "";
   if (choice.type === "check") {
