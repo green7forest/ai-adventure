@@ -61,47 +61,54 @@ document.addEventListener("keydown", event => { if (event.key === "Escape" && !m
 
 
 
-const ATTRIBUTE_VALUES = [15, 14, 13, 12, 10, 8];
 const ATTRIBUTE_NAMES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+const BASE_SCORE = 8;
+const MAX_SCORE = 15;
+const TOTAL_BUDGET = 65;
+const BASE_TOTAL = BASE_SCORE * ATTRIBUTE_NAMES.length;
+const BONUS_POINTS = TOTAL_BUDGET - BASE_TOTAL;
 let selectedAdventureId = null;
+let currentAttributes = Object.fromEntries(ATTRIBUTE_NAMES.map(key => [key, BASE_SCORE]));
 
-function abilityModifier(score) {
-  return Math.floor((Number(score) - 10) / 2);
-}
-function formatModifier(value) {
-  return value >= 0 ? "+" + value : String(value);
-}
+function abilityModifier(score) { return Math.floor((Number(score) - 10) / 2); }
+function formatModifier(value) { return value >= 0 ? "+" + value : String(value); }
+function pointsSpent() { return ATTRIBUTE_NAMES.reduce((sum,key) => sum + currentAttributes[key] - BASE_SCORE,0); }
 function setupCharacterForm() {
   const form = document.getElementById("character-form");
   if (!form || form.dataset.ready === "true") return;
   form.dataset.ready = "true";
-  const selects = [...form.querySelectorAll(".attribute-select")];
-  selects.forEach((select, index) => {
-    select.innerHTML = '<option value="">Обрати</option>' + ATTRIBUTE_VALUES.map(value => `<option value="${value}">${value}</option>`).join("");
-    select.value = String(ATTRIBUTE_VALUES[index]);
-    select.addEventListener("change", updateAttributeForm);
+  form.querySelectorAll(".attribute-step").forEach(button => {
+    button.addEventListener("click", () => changeAttribute(button.dataset.stat, Number(button.dataset.change)));
   });
-  updateAttributeForm();
   form.addEventListener("submit", saveCharacter);
+  updateAttributeForm();
+}
+function changeAttribute(key, delta) {
+  const next = currentAttributes[key] + delta;
+  if (next < BASE_SCORE || next > MAX_SCORE) return;
+  if (delta > 0 && pointsSpent() >= BONUS_POINTS) return;
+  currentAttributes[key] = next;
+  updateAttributeForm();
 }
 function updateAttributeForm() {
-  const form = document.getElementById("character-form");
-  const selects = [...form.querySelectorAll(".attribute-select")];
-  const selected = selects.map(select => select.value).filter(Boolean);
-  selects.forEach(select => {
-    [...select.options].forEach(option => {
-      if (!option.value) return;
-      option.disabled = selected.includes(option.value) && select.value !== option.value;
-    });
-    const modifier = document.querySelector(`[data-modifier="${select.name}"]`);
-    modifier.textContent = select.value ? formatModifier(abilityModifier(select.value)) : "—";
+  const spent = pointsSpent();
+  const remaining = BONUS_POINTS - spent;
+  ATTRIBUTE_NAMES.forEach(key => {
+    document.getElementById("value-" + key).textContent = currentAttributes[key];
+    document.querySelector('[data-modifier="' + key + '"]').textContent = formatModifier(abilityModifier(currentAttributes[key]));
+    const minus = document.querySelector('[data-stat="' + key + '"][data-change="-1"]');
+    const plus = document.querySelector('[data-stat="' + key + '"][data-change="1"]');
+    minus.disabled = currentAttributes[key] <= BASE_SCORE;
+    plus.disabled = currentAttributes[key] >= MAX_SCORE || remaining <= 0;
   });
+  document.getElementById("points-counter").textContent = "Залишилось: " + remaining + " очок";
   document.getElementById("character-error").textContent = "";
 }
 function beginCharacterCreation(adventureId) {
   const adventure = adventures[adventureId];
   if (!adventure) return;
   selectedAdventureId = adventureId;
+  currentAttributes = Object.fromEntries(ATTRIBUTE_NAMES.map(key => [key, BASE_SCORE]));
   document.getElementById("create-adventure-title").textContent = "Пригода: " + adventure.title;
   document.getElementById("hero-name").value = "";
   setupCharacterForm();
@@ -110,30 +117,19 @@ function beginCharacterCreation(adventureId) {
 }
 function saveCharacter(event) {
   event.preventDefault();
-  const form = event.currentTarget;
   const name = document.getElementById("hero-name").value.trim();
-  const attributes = {};
-  const values = [];
-  ATTRIBUTE_NAMES.forEach(key => {
-    const value = form.elements[key].value;
-    attributes[key] = Number(value);
-    values.push(value);
-  });
   const error = document.getElementById("character-error");
-  if (!name) {
-    error.textContent = "Введи ім’я свого персонажа.";
-    return;
-  }
-  if (values.some(value => !value) || new Set(values).size !== ATTRIBUTE_VALUES.length) {
-    error.textContent = "Розподіли всі шість різних значень без повторень.";
-    return;
-  }
+  if (!name) { error.textContent = "Введи ім’я свого персонажа."; return; }
+  const remaining = BONUS_POINTS - pointsSpent();
+  if (remaining !== 0) { error.textContent = "Розподіли всі очки. Залишилося: " + remaining + "."; return; }
+  const attributes = {...currentAttributes};
   const character = {
     adventureId: selectedAdventureId,
     adventureTitle: adventures[selectedAdventureId].title,
     name,
     attributes,
     modifiers: Object.fromEntries(ATTRIBUTE_NAMES.map(key => [key, abilityModifier(attributes[key])])),
+    totalPoints: TOTAL_BUDGET,
     createdAt: new Date().toISOString()
   };
   let saved = {};
@@ -156,10 +152,10 @@ function renderSavedCharacter(character) {
     panel.className = "character-placeholder";
     page.appendChild(panel);
   }
-  const stats = ATTRIBUTE_NAMES.map(key => `<span class="saved-stat"><strong>${key}</strong>${character.attributes[key]} <small>(${formatModifier(character.modifiers[key])})</small></span>`).join("");
-  const safeName = String(character.name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  const safeTitle = String(character.adventureTitle).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  panel.innerHTML = `<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ${safeTitle}</span><h2>${safeName}</h2><div class="saved-stats">${stats}</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>`;
+  const stats = ATTRIBUTE_NAMES.map(key => '<span class="saved-stat"><strong>' + key + '</strong>' + character.attributes[key] + ' <small>(' + formatModifier(character.modifiers[key]) + ')</small></span>').join("");
+  const safeName = String(character.name).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const safeTitle = String(character.adventureTitle).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  panel.innerHTML = '<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ' + safeTitle + '</span><h2>' + safeName + '</h2><div class="saved-stats">' + stats + '</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>';
 }
 function loadSavedCharacter() {
   try {
