@@ -147,6 +147,8 @@ function saveCharacter(event) {
 function renderSavedCharacter(character) {
   const page = document.getElementById("page-character");
   if (!page || !character) return;
+  const placeholder = page.querySelector(".character-placeholder");
+  if (placeholder) placeholder.hidden = true;
   let panel = document.getElementById("saved-character-panel");
   if (!panel) {
     panel = document.createElement("div");
@@ -155,7 +157,9 @@ function renderSavedCharacter(character) {
     page.appendChild(panel);
   }
   const stats = ATTRIBUTE_NAMES.map(key => `<span class="saved-stat"><strong>${key}</strong>${character.attributes[key]} <small>(${formatModifier(character.modifiers[key])})</small></span>`).join("");
-  panel.innerHTML = `<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ${character.adventureTitle}</span><h2>${character.name}</h2><div class="saved-stats">${stats}</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>`;
+  const safeName = String(character.name).replace(/[&<>"\']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[char]));
+  const safeTitle = String(character.adventureTitle).replace(/[&<>"\']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[char]));
+  panel.innerHTML = `<span class="card-kicker">ТВІЙ ПЕРСОНАЖ · ${safeTitle}</span><h2>${safeName}</h2><div class="saved-stats">${stats}</div><p>Героя збережено на цьому пристрої. Наступним етапом додамо початок самої пригоди.</p>`;
 }
 function loadSavedCharacter() {
   try {
