@@ -90,6 +90,28 @@
         <div class="page-intro"><p class="eyebrow">ТВОЯ ЛЕГЕНДА</p><h1>Персонаж<br><em>мандрівника.</em></h1><p class="intro-copy">Кожна пригода матиме власного героя. Його історія почнеться разом із твоїм вибором.</p></div>
         <div class="character-placeholder"><div class="character-silhouette">♙</div><span class="card-kicker">АРКУШ ПЕРСОНАЖА</span><h2>Твоя історія чекає</h2><p>Обери пригоду, щоб створити героя та розподілити його характеристики.</p><button class="primary-button" type="button" data-nav="adventures">Обрати пригоду <span>→</span></button></div>
       </section>
+
+      <section class="page" id="page-create-character" data-page="create-character">
+        <button class="back-button" type="button" data-nav="adventures">← Назад до пригод</button>
+        <div class="page-intro"><p class="eyebrow">ПІДГОТОВКА ДО ПРИГОДИ</p><h1>Створи свого<br><em>героя.</em></h1><p class="intro-copy" id="create-adventure-title">Твоя історія починається з персонажа.</p></div>
+        <form class="character-form" id="character-form">
+          <label class="field-label" for="hero-name">Ім’я персонажа</label>
+          <input class="text-input" id="hero-name" name="heroName" type="text" maxlength="24" placeholder="Як звати твого героя?" autocomplete="off" required>
+          <div class="attribute-heading"><div><p class="eyebrow">ХАРАКТЕРИСТИКИ</p><h2>Розподіли здібності</h2></div><span class="attribute-points">6 значень · 6 характеристик</span></div>
+          <p class="form-hint">Признач кожне число лише одній характеристиці. Значення можна змінювати, доки не збережеш персонажа.</p>
+          <div class="attribute-list">
+            <label class="attribute-row"><span class="attribute-name"><strong>STR</strong><small>Сила</small></span><select class="attribute-select" name="STR" aria-label="Сила"></select><span class="attribute-modifier" data-modifier="STR">+0</span></label>
+            <label class="attribute-row"><span class="attribute-name"><strong>DEX</strong><small>Спритність</small></span><select class="attribute-select" name="DEX" aria-label="Спритність"></select><span class="attribute-modifier" data-modifier="DEX">+0</span></label>
+            <label class="attribute-row"><span class="attribute-name"><strong>CON</strong><small>Статура</small></span><select class="attribute-select" name="CON" aria-label="Статура"></select><span class="attribute-modifier" data-modifier="CON">+0</span></label>
+            <label class="attribute-row"><span class="attribute-name"><strong>INT</strong><small>Інтелект</small></span><select class="attribute-select" name="INT" aria-label="Інтелект"></select><span class="attribute-modifier" data-modifier="INT">+0</span></label>
+            <label class="attribute-row"><span class="attribute-name"><strong>WIS</strong><small>Мудрість</small></span><select class="attribute-select" name="WIS" aria-label="Мудрість"></select><span class="attribute-modifier" data-modifier="WIS">+0</span></label>
+            <label class="attribute-row"><span class="attribute-name"><strong>CHA</strong><small>Харизма</small></span><select class="attribute-select" name="CHA" aria-label="Харизма"></select><span class="attribute-modifier" data-modifier="CHA">+0</span></label>
+          </div>
+          <p class="form-error" id="character-error" role="alert"></p>
+          <button class="primary-button save-character-button" type="submit">Зберегти персонажа <span>→</span></button>
+        </form>
+      </section>
+
     </main>
 
     <nav class="bottom-nav" aria-label="Головна навігація">
