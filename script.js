@@ -137,8 +137,8 @@ function saveCharacter(event) {
   saved[selectedAdventureId] = character;
   localStorage.setItem("ai_adventure_characters", JSON.stringify(saved));
   showToast("Персонажа " + name + " збережено.");
-  navigate("character");
   renderSavedCharacter(character);
+  startAdventureGame(character);
 }
 function renderSavedCharacter(character) {
   const page = document.getElementById("page-character");
@@ -170,7 +170,8 @@ document.getElementById("modal-start").addEventListener("click", () => {
   beginCharacterCreation(adventureId);
 });
 loadSavedCharacter();
-\n
+
+
 const gameStory = {
   opening: "Вечірній дощ повільно змиває пил із бруківки Ельдгара. Ти стоїш біля міської брами. Над дахами здіймається туман, а десь у глибині міста лунає дзвін. Один удар. Потім другий. Вартовий біля брами блідне й тихо промовляє: «Цього не може бути. Дзвіниця зачинена вже двадцять років». Він помічає тебе й робить крок назустріч.",
   choices: [
