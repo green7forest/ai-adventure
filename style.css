@@ -25,3 +25,9 @@
 .form-error{min-height:16px;color:#e28a7e;font-size:10px;margin:12px 0 4px}
 .save-character-button{width:100%;margin-top:8px}
 @media(min-width:600px){.character-form{padding:26px}.attribute-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.saved-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.saved-stat{display:flex;flex-direction:column;gap:3px;padding:10px 5px;background:#ffffff08;border:1px solid #ffffff12;border-radius:6px;font:700 15px var(--display);color:var(--text)}
+.saved-stat strong{font-size:9px;letter-spacing:1px;color:var(--gold)}
+.saved-stat small{font:10px var(--font);color:var(--gold-bright)}
+.character-placeholder[hidden]{display:none}
