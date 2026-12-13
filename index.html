@@ -1,1 +1,113 @@
-qw
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="AI Adventure — інтерактивні текстові пригоди, у яких майстром гри стає штучний інтелект.">
+  <title>AI Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AI Adventure — головна" data-nav="adventures">
+        <span class="brand-mark">✦</span>
+        <span class="brand-copy"><strong>AI ADVENTURE</strong><small>YOUR STORY BEGINS</small></span>
+      </a>
+      <button class="icon-button profile-button" type="button" aria-label="Профіль" data-nav="character">♙</button>
+    </header>
+
+    <main id="main-content">
+      <section class="page active" id="page-adventures" data-page="adventures">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">ТВОЯ НАСТУПНА ПРИГОДА</p>
+            <h1>Обери свій<br><em>шлях.</em></h1>
+          </div>
+          <div class="ornament" aria-hidden="true">✧</div>
+        </div>
+
+        <article class="featured-card">
+          <div class="featured-art art-eldgar">
+            <div class="art-moon"></div><div class="art-tower"></div><div class="art-foreground"></div>
+            <span class="art-label">РЕКОМЕНДОВАНО</span>
+            <div class="featured-content">
+              <span class="genre-tag">ТЕМНЕ ФЕНТЕЗІ · ТАЄМНИЦЯ</span>
+              <h2>Тінь над<br>Ельдгаром</h2>
+              <p>Місто, у якому зникають люди, а старі легенди починають оживати.</p>
+              <button class="primary-button" type="button" data-open-adventure="eldgar">Дізнатися більше <span>→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">БІБЛІОТЕКА</p><h2>Обери пригоду</h2></div>
+          <span class="muted-count" id="adventure-count">04 історії</span>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Фільтр пригод">
+          <button class="filter-chip active" type="button" data-filter="all">Усі</button>
+          <button class="filter-chip" type="button" data-filter="fantasy">Фентезі</button>
+          <button class="filter-chip" type="button" data-filter="mystery">Таємниці</button>
+          <button class="filter-chip" type="button" data-filter="adventure">Пригоди</button>
+        </div>
+
+        <div class="adventure-grid" id="adventure-grid">
+          <article class="adventure-card" data-category="mystery fantasy" data-adventure="eldgar">
+            <button class="card-art art-eldgar-small" type="button" data-open-adventure="eldgar" aria-label="Відкрити Тінь над Ельдгаром"><span>✦</span></button>
+            <div class="card-info"><span class="card-kicker">ТЕМНЕ ФЕНТЕЗІ</span><h3>Тінь над Ельдгаром</h3><p>Таємниці старого міста</p><button class="text-button" type="button" data-open-adventure="eldgar">Переглянути <span>→</span></button></div>
+          </article>
+          <article class="adventure-card" data-category="fantasy" data-adventure="ash">
+            <button class="card-art art-ash" type="button" data-open-adventure="ash" aria-label="Відкрити Корона попелу"><span>♛</span></button>
+            <div class="card-info"><span class="card-kicker">ЕПІЧНЕ ФЕНТЕЗІ</span><h3>Корона попелу</h3><p>Королівство на межі війни</p><button class="text-button" type="button" data-open-adventure="ash">Переглянути <span>→</span></button></div>
+          </article>
+          <article class="adventure-card" data-category="mystery adventure" data-adventure="lighthouse">
+            <button class="card-art art-lighthouse" type="button" data-open-adventure="lighthouse" aria-label="Відкрити Порожній маяк"><span>⌁</span></button>
+            <div class="card-info"><span class="card-kicker">МІСТИЧНИЙ ДЕТЕКТИВ</span><h3>Порожній маяк</h3><p>Сигнал, якого не мало бути</p><button class="text-button" type="button" data-open-adventure="lighthouse">Переглянути <span>→</span></button></div>
+          </article>
+          <article class="adventure-card" data-category="adventure fantasy" data-adventure="north">
+            <button class="card-art art-north" type="button" data-open-adventure="north" aria-label="Відкрити За краєм півночі"><span>❄</span></button>
+            <div class="card-info"><span class="card-kicker">ПРИГОДИ · ВИЖИВАННЯ</span><h3>За краєм півночі</h3><p>Шлях крізь крижану пустку</p><button class="text-button" type="button" data-open-adventure="north">Переглянути <span>→</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-saves" data-page="saves">
+        <div class="page-intro"><p class="eyebrow">ТВОЇ ІСТОРІЇ</p><h1>Збережені<br><em>пригоди.</em></h1><p class="intro-copy">Тут будуть історії, до яких ти зможеш повернутися.</p></div>
+        <div class="empty-state"><span class="empty-icon">◈</span><h2>Поки що тут тихо</h2><p>Коли розпочнеш пригоду, її збереження з’явиться тут.</p><button class="secondary-button" type="button" data-nav="adventures">Знайти пригоду</button></div>
+      </section>
+
+      <section class="page" id="page-codex" data-page="codex">
+        <div class="page-intro"><p class="eyebrow">ТВОЇ ВІДКРИТТЯ</p><h1>Кодекс<br><em>мандрівника.</em></h1><p class="intro-copy">Персонажі, місця та таємниці, які ти відкриєш у своїх пригодах.</p></div>
+        <div class="codex-preview"><div class="codex-symbol">✧</div><div><h2>Світ ще не відкрито</h2><p>Знайомства та відкриті локації з’являтимуться тут у міру проходження історій.</p></div></div>
+      </section>
+
+      <section class="page" id="page-character" data-page="character">
+        <div class="page-intro"><p class="eyebrow">ТВОЯ ЛЕГЕНДА</p><h1>Персонаж<br><em>мандрівника.</em></h1><p class="intro-copy">Кожна пригода матиме власного героя. Його історія почнеться разом із твоїм вибором.</p></div>
+        <div class="character-placeholder"><div class="character-silhouette">♙</div><span class="card-kicker">АРКУШ ПЕРСОНАЖА</span><h2>Твоя історія чекає</h2><p>Обери пригоду, щоб створити героя та розподілити його характеристики.</p><button class="primary-button" type="button" data-nav="adventures">Обрати пригоду <span>→</span></button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Головна навігація">
+      <button class="nav-item active" type="button" data-nav="adventures"><span class="nav-icon">⌂</span><small>Пригоди</small></button>
+      <button class="nav-item" type="button" data-nav="saves"><span class="nav-icon">▤</span><small>Збереження</small></button>
+      <button class="nav-item" type="button" data-nav="codex"><span class="nav-icon">✧</span><small>Кодекс</small></button>
+      <button class="nav-item" type="button" data-nav="character"><span class="nav-icon">♙</span><small>Персонаж</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="adventure-modal" hidden>
+    <section class="adventure-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Закрити">×</button>
+      <div class="modal-art" id="modal-art"></div>
+      <div class="modal-body"><span class="genre-tag" id="modal-genre"></span><h2 id="modal-title"></h2><p id="modal-description"></p><div class="modal-meta" id="modal-meta"></div><button class="primary-button modal-start" type="button" id="modal-start">Підготуватися до пригоди <span>→</span></button><p class="modal-note">Створення персонажа та початок історії будуть наступним етапом.</p></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
