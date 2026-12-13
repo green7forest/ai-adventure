@@ -64,7 +64,7 @@ document.addEventListener("keydown", event => { if (event.key === "Escape" && !m
 const ATTRIBUTE_NAMES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 const BASE_SCORE = 8;
 const MAX_SCORE = 15;
-const TOTAL_BUDGET = 65;
+const TOTAL_BUDGET = 76;
 const BASE_TOTAL = BASE_SCORE * ATTRIBUTE_NAMES.length;
 const BONUS_POINTS = TOTAL_BUDGET - BASE_TOTAL;
 let selectedAdventureId = null;
