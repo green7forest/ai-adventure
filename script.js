@@ -240,7 +240,6 @@ function chooseGameAction(index) {
     {text:"Запитати, де можна знайти нічліг і допомогу.",type:"talk",attribute:"CHA"}
   ];
   renderGame();
-  document.getElementById("dice-result").hidden = false;
 }
 document.getElementById("custom-action-form").addEventListener("submit", event => {
   event.preventDefault();
