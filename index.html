@@ -112,7 +112,17 @@
         </form>
       </section>
 
-    </main>
+          <section class="page game-page" id="page-game" data-page="game">
+        <button class="back-button" type="button" data-nav="character">← До персонажа</button>
+        <div class="game-heading"><div><p class="eyebrow">АКТИВНА ПРИГОДА</p><h1>Тінь над<br><em>Ельдгаром.</em></h1></div><span class="game-chapter">РОЗДІЛ I<br><strong>Невідомий дзвін</strong></span></div>
+        <div class="game-character-bar" id="game-character-bar"></div>
+        <div class="story-scene"><div class="scene-art"><span>✦</span><small>МІСТО ЕЛЬДГАР</small></div><div class="story-log" id="story-log" aria-live="polite"></div></div>
+        <div class="dice-result" id="dice-result" hidden></div>
+        <div class="choice-area"><p class="eyebrow">ТВОЯ НАСТУПНА ДІЯ</p><div class="choice-list" id="choice-list"></div></div>
+        <form class="custom-action-form" id="custom-action-form"><label for="custom-action">Або опиши власну дію</label><div class="custom-action-row"><input id="custom-action" class="text-input" maxlength="240" placeholder="Що робитиме твій герой?" autocomplete="off"><button class="send-action-button" type="submit" aria-label="Надіслати дію">➤</button></div></form>
+        <p class="demo-note">Демонстраційний режим: історія та перевірки поки працюють без AI.</p>
+      </section>
+</main>
 
     <nav class="bottom-nav" aria-label="Головна навігація">
       <button class="nav-item active" type="button" data-nav="adventures"><span class="nav-icon">⌂</span><small>Пригоди</small></button>
